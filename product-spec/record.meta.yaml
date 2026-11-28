@@ -1,0 +1,136 @@
+# Authorship and confirmation per field. See plugin/references/format-grammar.md.
+document: record.md
+fields:
+  learning-sentence:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 5802eff2aa13d0a47dc150cbffc180368f89b992c06013da6180a664edc4cf04
+  claim:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: e1ef0352713a981bc5072e0eab559061737448dc3785ed6503e0a5f4867846d9
+  kill-condition:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 94ceb58b33a007e948d3bd83dfdc2f2ffd54b6c121ca728d6e29f14e86aff990
+  rivals:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: de00a2f7ca734ef57d7b2c36aceca755bd43be1987288419af3251c2e4e8f302
+  sit-greenfield:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 8ca3251e8f09bf00bbf275faee715d4206ea81fd026956ba67ba8cb49b17f0fc
+  sit-feature:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: b46fe3b694669a5ece954c5be18878d5e45b06c93a5b85a1654099eb7f1a60eb
+  sit-pivot:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 4545769f8f1250d912688dcd06b8eb965cfd758a1e087988bf06dcf0dbcef4dc
+  measurement-rule:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: ce92cb3b0a7b94fe4ec4536c7a2fd7a8f3a9b2e2d6ef466d4986a30b5814d96c
+  verdict-rule:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: aa001cdb6c52531f207007cec17e15699ab1f3df36a563e56ee4744664c977e7
+  manipulation-checks:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 69dcbcc3a0c2df2a5489f7c6efcf3d8bcc24cfd7961d14e22b81706703de04de
+  actions:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: eef0b71a928103d9d218a9922a1c03c9ff8b9533b35256c6dd3751aca8569622
+  scenarios:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 7f69f030fa87ba47bf39c5a42265d3bb543f9ac4a8882d3c64970a1af8d3c578
+  S-1:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 89e78f1e410eb1edf0e6710a1ca5a55da4409c3830813f18e393eb3a2386ade5
+  S-2:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: cbfdc827cee52acb22551b03a026c5b828e7309406af895381983847c09b2df9
+  S-3:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 067a5589621e4ce8d4ccd12fbfd043d11a3b0cea7d376cc073a9d0eed6a01269
+  S-4:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 98e950d46f4ddda9e7375aeccff57cb9b71276872b81c7ccf0c1d0f16213e7c2
+  P-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: f28a8ddb8fcb2ed83d844000cc6a70fa0ec8f4c88732d1bb8c5c7d164ff96ffe
+  review-date:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: c9e683324fc2f00dd5398bd2ffedef5c0458caaa9b9b56855844213f37c545f9
+  outcome:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 4615768ed370f0fd0076eb3fdf0ce3bc0068fd142ed2134fc8be3d10270eb05a

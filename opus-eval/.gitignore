@@ -1,0 +1,6 @@
+efforts/*/flow-state.yaml
+efforts/*/generations/
+.flow-index/
+spec/.staging/
+node_modules/
+dist/

@@ -1,0 +1,360 @@
+# Authorship and confirmation per field. See plugin/references/format-grammar.md.
+document: spec.md
+fields:
+  how-to-read:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 8e4f5e46905b43677c43a8bdbc0671a95b364c2a992efa409d73744316f754f0
+  CI:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 76cf57bad628bd81f6e4b1f156eb7b916611b8bd61442fb04cd8fbafcfdbea7d
+  purpose-scope:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: f14a0073f09c9eb9eb74a441665ce2ac5cddf2bf2ec9b288838ba5ccd40cf79c
+  learning-sentence:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 5802eff2aa13d0a47dc150cbffc180368f89b992c06013da6180a664edc4cf04
+  prohibitions:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: ef66fc880c188953da2b73f2ee14a34e60f3207680bc8144932679cfc713e14c
+  PRH-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 313e3e2e46dc08960e2843f842a15212f3b783200a18c5b3723def8645713277
+  PRH-02:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: e17f16926e269cc53385de14a102a5789463e82ac155ccf3397239b93d3e5691
+  PRH-03:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: fd855affe743074ebdc2383c62a4616c9d792197ddb6d6f1503f3d62dc12c308
+  nfr:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: bf2c15d3fc830a99d72fb316ae37f2024ab46e4de2f8fae8a5696b73c39a8bf4
+  NFR-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 2c159526631be2dff12192f017a1ef40c9c048ddb77e5beb7a1f45f54345acad
+  NFR-02:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: fc4d7f0462059622297aabedf727817e2a7580e147bf19d223b137ba02e57a7a
+  NFR-03:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 09deafa417b566823a261a037a030d9efa0d29728f6805dd67c9acbee8089151
+  NFR-04:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 47a8a1af59b8fe1788c0f7d115c4aefecd1ed44f536b9b1b9007dddda544cf8b
+  consumers:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: e74f7a312c694537c20ce7062b08eeeeb65c2a6bef51c2e58be4c7b16f78ca90
+  open-items:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 060ae5b0fde9f04caf0419f432b23fd9622d13131d8be08714b5832e61ccda14
+  OI-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: c32c2da3c789a872c55e386d13fc9918043ea92088cd9cc0573a9121b0c3d2b0
+  settled:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 145dd1fc1f03cdd6b4916fc4f2225bfb01c92ef4296e1d360d3ceee425ccdf40
+  pin:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 89a25ea9777a55771cb0ab6183c6a3caf00fb1c074c080fd70977bbf56541a2a
+  handoff:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: f6b3014a4868e0557aae0a79d933cf9d9c6f86578905a46eacb676f9fe1df3f0
+  SCN-001:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: b576f55ba4ff9c7887fc83515d2c34a2e927023ee02cbf3877520b55eb62b157
+  SCN-001/AC-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 4450ba9f1faec786de3e447d1a4ab17a9912f469028cbae12b47c507d7d78bcc
+  SCN-001/AC-02:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 83a19cf2ffbc0e6bc756acc4ccb4e635f72a92d903b84732beb1114551155a04
+  SCN-001/AC-03:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: f43e164a19f7a69831f215fb211cfc4d29e8702fcfef4cd630e3e550b6db98b5
+  SCN-001/AC-04:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 3a4b28c0a86d9125aa1707e64ef452ab812cabb52088dbe4b53789556c3500d5
+  SCN-001/AC-05:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: c893af672a5e8f5e7a403cb3194d828b190e452a8694df748c681bef41378699
+  SCN-001/AC-06:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: dd36bb009fedb7c92ebf210e10d76e28b1e05129f01212110f77986e7e695877
+  SCN-001/AC-07:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 5a9225b6288eed0f1bdcd30b9dbf7cda2cc9c272e5a14c7b43a94611333bddf1
+  SCN-002:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 68227cdbc0a7f7ff2fc3dca4d1bdf1714adfa723059098ee881b65b16d0698f1
+  SCN-002/AC-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 6ce92c4c33c8149a9dcec61a4d0b0520f9f8ecb65585a54f490477d3fe266aa6
+  SCN-002/AC-02:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: d455d06850fba4edca6c8ba43048b984030460a67f77b0638197b6df5ab268f0
+  SCN-002/AC-03:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 05825e559bdff53437c37ea2c5e824a77fe764d7ab182ddecc365f08d947e7f2
+  SCN-002/AC-04:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: a8128b31cb1302236325f66b1e07ad7777172857ea1b6c3584d4cedd39e8054a
+  SCN-002/AC-05:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: ac1acfa26f3457a4ac20106092fea638e4405505e1eee8a7e308e5f03b70bfbf
+  SCN-002/AC-06:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 4483aa99d66a69becb21d37bb4c33eddf9c77015b9dc63636de0fbce2e211a3c
+  SCN-003:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 2eb9686300d2b7e10faa39d8fe7409933362983e1fb74f188ced89ff41111653
+  SCN-003/AC-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 6656e26b3d088472496a0f3d34becde2a767747217cd050641817492b719ab21
+  SCN-003/AC-02:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 46389574b4c6feead7d1b571dcd17fd24f43a6303e80d43053098763309d0aca
+  SCN-003/AC-03:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 871f20c5b4ad13cec5c29b63f6d1f988992da9b11a4c50a1448618b688a94ef8
+  SCN-003/AC-04:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: aba69866a44c5db38fcdcc18a631750e45f23aafe37fccfcd85f9051e307f970
+  SCN-003/AC-05:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: e3ccb43c53e5e46be0b026f2027973a0d7825989d03af61c80200fd53d4a1792
+  SCN-004:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: cef95fca0741b49226bf12c67e2a7d925935c28efa0849ac8d64cdfad29cc044
+  SCN-004/AC-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 047f714c4bd5591dcb3fa4cd81aa5ff070af34c9afcc1263c8417cad6a0c4d49
+  SCN-004/AC-02:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 12ff53a25870897ed2522e81ae9f04a4ce0e2a39c98b7aeae8c1a375a139324b
+  SCN-004/AC-03:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 9a0df357f283a8425eb99b51d1fb46d9cef68611e3b111f59ce2e9062920c039
+  SCN-004/AC-04:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 057f7ddc6ff988341245f059da1b6ef2c0a5119a1d44b589ee02d7005c7d2276
+  SCN-004/AC-05:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 6953fae00bb3a571f5f7b20d49df33e2bea57cc20e8d3a7a3fd09a458cc86e80
+  SCN-004/AC-06:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 579264e39ae20093ecef1c8525124ce274918ad93ac804437bbd683da94bac1e
+  MC-01:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 1124ac3be60dd66e27b0f11ddafb494282ad6fcda631dc740f0ab1c7aa3dd9ae
+  MC-02:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: ffa220f4a704956f17bfcd123b87785877ef6d67dd3fe3466b57f9dffa2c8e48
+  MC-03:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 2692f27b8fc134d15ea162e273859d741734a0fa98e14b9c586ea39c0bd024a4
+  traceability:
+    author: agent
+    basis: inferred
+    source: null
+    confirmed-by: null
+    confirmed-at: null
+    sha256: 1b544de0eac0a4cf6fe6a2716fa15cbff918d4407d563095b319a98b9cb2e05d

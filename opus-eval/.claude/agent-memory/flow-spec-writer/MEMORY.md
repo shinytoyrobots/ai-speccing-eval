@@ -1,0 +1,1 @@
+- [lending-tracker effort](project_lending_tracker.md) — keep product AC IDs verbatim; evaluation.md absent; lead decisions binding; delegated, no user questions

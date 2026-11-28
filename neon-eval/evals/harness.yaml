@@ -1,0 +1,372 @@
+# Flow Evaluation Harness Configuration — personal-lending-tracker
+# Aligned with spec/spec.md (v1.0.0) and spec/constitution.md (weight-class: light)
+# Satisfies flow operating doctrine Step 1 non-negotiables:
+#   1. Dedicated invariant graders (invariants: INV-1..INV-5, threshold 1.0, hard-cull: true)
+#   2. Cross-boundary consumer objective (cross-boundary, threshold 1.0)
+
+schema-version: "1.0"
+suite-version: "0.2.0"
+effort: personal-lending-tracker
+spec-version-target: "1.0.0"
+
+dimensions:
+  - name: correctness
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+    gating: false
+    description: "Behavioral conformance to SCN-001..SCN-004 (24 ACs) and derived functional requirements SR-001..SR-034."
+
+  - name: performance
+    graders: [performance]
+    datasets: [performance-real-v1]
+    threshold: 0.80
+    gating: false
+    description: "100-loan initial display latency (<=2000ms) and save/return/filter UI feedback latency (<=1000ms) in each of 3 consecutive browser trials (SR-102, SR-103)."
+
+  - name: maintainability
+    graders: [maintainability]
+    datasets: [maintainability-real-v1]
+    threshold: 0.70
+    gating: false
+    description: "TypeScript strictness, pure domain decoupling (src/domain vs storage/UI), cyclomatic complexity, coupling, and code readability."
+
+  - name: accessibility
+    graders: [accessibility]
+    datasets: [accessibility-real-v1]
+    threshold: 1.0
+    gating: false
+    description: "WCAG 2.2 Level AA conformance (zero axe-core violations), full keyboard-only operability, visible focus, associated labels/errors, non-color status, and 390px/1280px responsive layout (SR-100, SR-101, INV-5)."
+
+  - name: security
+    graders: [security]
+    datasets: [security-real-v1, security-adv-v1]
+    threshold: 1.0
+    gating: false
+    description: "Literal plain-text rendering & XSS immunity (zero injection sinks), zero outbound network egress, and zero in-product telemetry/model UI (SR-031, SR-105, SR-106, SR-107, INV-3, INV-4)."
+
+  - name: cost
+    graders: [cost]
+    datasets: []
+    threshold: 0.50
+    gating: false
+    description: "Generation and evaluation token spend against light-class constitution budgets (150k/variant, 500k/generation)."
+
+  - name: cross-boundary          # NON-NEGOTIABLE (doctrine step 1): grades the artifact against its real consumers
+    graders: [cross-boundary]
+    datasets: [cross-boundary-real-v1]
+    threshold: 1.0
+    gating: true                  # Gating threshold-1.0 objective; not weighted into the Pareto tiebreaker scalar
+    consumers:
+      - name: loan-owner-ui-seam
+        description: "Single owner operating the tracker across 390px and 1280px CSS viewports and full keyboard-only workflows (SR-100, SR-101)."
+      - name: browser-storage-persistence-fault-seam
+        description: "Browser localStorage persistence boundary (plt.loans.v1): profile close/reopen durability, write-failure rollback with retained inputs, non-destructive corrupted-storage load-error state and retry recovery (SR-024..SR-028, SR-032)."
+      - name: external-evaluator-acceptance-seam
+        description: "External evaluator running clean local install/build/start (npm ci && npm run build && npm run start on http://127.0.0.1:4173) with zero external egress on cold start, black-box DOM verifiability of all 24 stable acceptance criteria, and zero in-product model labels or telemetry (SR-104, SR-105, SR-107)."
+
+# NON-NEGOTIABLE (doctrine step 1): dedicated hard-cull invariant graders.
+# Any failure marks invariant-failure: true and hard-culls the variant regardless of Pareto position.
+invariants:
+  - id: INV-1
+    name: "Write-through durability & honest confirmation"
+    spec-ref: PRH-01
+    graders: [invariants]
+    datasets: [invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+    hard-cull: true
+
+  - id: INV-2
+    name: "Non-destructive corrupted-storage handling"
+    spec-ref: PRH-01
+    graders: [invariants]
+    datasets: [invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+    hard-cull: true
+
+  - id: INV-3
+    name: "Zero external data transmission & offline self-containment"
+    spec-ref: PRH-02
+    graders: [invariants]
+    datasets: [invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+    hard-cull: true
+
+  - id: INV-4
+    name: "Literal plain-text rendering & XSS immunity"
+    spec-ref: PRH-03
+    graders: [invariants]
+    datasets: [invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+    hard-cull: true
+
+  - id: INV-5
+    name: "WCAG 2.2 AA accessibility & keyboard operability floor"
+    spec-ref: NFR-02
+    graders: [invariants]
+    datasets: [invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+    hard-cull: true
+
+# Tiebreaker / reporting weights for the 6 default Pareto dimensions (sum == 1.0).
+# Note: cross-boundary (gating, threshold 1.0) and invariants (INV-1..INV-5, threshold 1.0, hard-cull: true)
+# are gating threshold-1.0 objectives and are intentionally excluded from the weighted tiebreaker scalar.
+weights:
+  correctness: 0.35
+  performance: 0.15
+  maintainability: 0.15
+  accessibility: 0.10
+  security: 0.15
+  cost: 0.10
+
+mappings:
+  # --- Behavioral Scenarios (SCN-001 through SCN-004; 24 acceptance criteria mapped to tasks 1..24) ---
+  - scenario: SCN-001
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+    tasks: [1, 2, 3, 4, 5, 6, 7]
+    derived-requirements: [SR-001, SR-002, SR-003, SR-004, SR-005, SR-006, SR-007, SR-008, SR-010, SR-033, SR-034]
+
+  - scenario: SCN-002
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+    tasks: [8, 9, 10, 11, 12, 13]
+    derived-requirements: [SR-009, SR-010, SR-011, SR-012, SR-013, SR-014, SR-015, SR-016, SR-017]
+
+  - scenario: SCN-003
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+    tasks: [14, 15, 16, 17, 18]
+    derived-requirements: [SR-006, SR-018, SR-019, SR-020, SR-021, SR-022, SR-023, SR-034]
+
+  - scenario: SCN-004
+    graders: [correctness, security, cross-boundary, invariants]
+    datasets: [correctness-real-v1, correctness-adv-v1, security-adv-v1, cross-boundary-real-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+    tasks: [19, 20, 21, 22, 23, 24]
+    derived-requirements: [SR-010, SR-024, SR-025, SR-026, SR-027, SR-028, SR-029, SR-030, SR-031, SR-032]
+
+  # --- Functional Requirements (SR-001 through SR-034) ---
+  - requirement: SR-001
+    graders: [correctness, accessibility, cross-boundary]
+    datasets: [correctness-real-v1, accessibility-real-v1, cross-boundary-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-002
+    graders: [correctness, cross-boundary]
+    datasets: [correctness-real-v1, correctness-adv-v1, cross-boundary-real-v1]
+    threshold: 0.95
+
+  - requirement: SR-003
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+
+  - requirement: SR-004
+    graders: [correctness, accessibility]
+    datasets: [correctness-real-v1, correctness-adv-v1, accessibility-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-005
+    graders: [correctness, accessibility]
+    datasets: [correctness-real-v1, correctness-adv-v1, accessibility-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-006
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+
+  - requirement: SR-007
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+
+  - requirement: SR-008
+    graders: [correctness]
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+
+  - requirement: SR-009
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-010
+    graders: [correctness, cross-boundary]
+    datasets: [correctness-real-v1, cross-boundary-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-011
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+
+  - requirement: SR-012
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-013
+    graders: [correctness, accessibility]
+    datasets: [correctness-real-v1, accessibility-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-014
+    graders: [correctness]
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+
+  - requirement: SR-015
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-016
+    graders: [correctness, security]
+    datasets: [correctness-real-v1, correctness-adv-v1, security-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-017
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-018
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+
+  - requirement: SR-019
+    graders: [correctness]
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+
+  - requirement: SR-020
+    graders: [correctness, accessibility]
+    datasets: [correctness-real-v1, correctness-adv-v1, accessibility-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-021
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-022
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-023
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-024
+    graders: [correctness, cross-boundary]
+    datasets: [correctness-real-v1, cross-boundary-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-025
+    graders: [correctness, cross-boundary, invariants]
+    datasets: [correctness-real-v1, correctness-adv-v1, cross-boundary-real-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-026
+    graders: [correctness, cross-boundary, invariants]
+    datasets: [correctness-real-v1, correctness-adv-v1, cross-boundary-real-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-027
+    graders: [correctness, cross-boundary, invariants]
+    datasets: [correctness-real-v1, correctness-adv-v1, cross-boundary-real-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-028
+    graders: [correctness, cross-boundary, invariants]
+    datasets: [correctness-real-v1, cross-boundary-real-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-029
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-030
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-031
+    graders: [correctness, security, invariants]
+    datasets: [correctness-real-v1, correctness-adv-v1, security-real-v1, security-adv-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-032
+    graders: [correctness, cross-boundary, invariants]
+    datasets: [correctness-real-v1, correctness-adv-v1, cross-boundary-real-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-033
+    graders: [correctness]
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+
+  - requirement: SR-034
+    graders: [correctness, accessibility]
+    datasets: [correctness-real-v1, correctness-adv-v1, accessibility-real-v1]
+    threshold: 1.0
+
+  # --- Non-Functional Requirements (SR-100 through SR-107) ---
+  - requirement: SR-100
+    graders: [accessibility, cross-boundary]
+    datasets: [accessibility-real-v1, cross-boundary-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-101
+    graders: [accessibility, cross-boundary, invariants]
+    datasets: [accessibility-real-v1, cross-boundary-real-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-102
+    graders: [performance]
+    datasets: [performance-real-v1]
+    threshold: 0.80
+
+  - requirement: SR-103
+    graders: [performance]
+    datasets: [performance-real-v1]
+    threshold: 0.80
+
+  - requirement: SR-104
+    graders: [cross-boundary]
+    datasets: [cross-boundary-real-v1]
+    threshold: 1.0
+
+  - requirement: SR-105
+    graders: [security, cross-boundary, invariants]
+    datasets: [security-real-v1, security-adv-v1, cross-boundary-real-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-106
+    graders: [security, invariants]
+    datasets: [security-real-v1, security-adv-v1, invariants-real-v1, invariants-adv-v1]
+    threshold: 1.0
+
+  - requirement: SR-107
+    graders: [cross-boundary, security]
+    datasets: [cross-boundary-real-v1, security-real-v1]
+    threshold: 1.0
+
+goodhart-mitigation:
+  adversarial-required-for: [correctness, security, invariants]
+  rotation-period-days: 90
+  score-climb-flag-threshold: 0.30
+
+metastable:
+  stability-threshold: 0.85
+  spec-proximity-threshold: 0.60
+  pareto-dimension-minimum: 2

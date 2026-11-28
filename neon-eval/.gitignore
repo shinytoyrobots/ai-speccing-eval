@@ -1,0 +1,5 @@
+# Flow working artifacts (per flow-state-model.md)
+efforts/*/flow-state.yaml
+efforts/*/generations/
+.flow-index/
+spec/.staging/

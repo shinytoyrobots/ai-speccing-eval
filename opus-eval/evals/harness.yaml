@@ -1,0 +1,295 @@
+schema-version: "1.0"
+suite-version: "0.1.0"
+dimensions:
+  - {name: correctness, graders: [correctness], datasets: [correctness-real-v1, correctness-adv-v1], threshold: 0.95}
+  - {name: performance, graders: [performance], datasets: [performance-real-v1], threshold: 0.80}
+  - {name: maintainability, graders: [maintainability], datasets: [maintainability-real-v1], threshold: 0.70}
+  - {name: accessibility, graders: [accessibility], datasets: [accessibility-real-v1], threshold: 1.0}
+  - {name: security, graders: [security], datasets: [security-real-v1, security-adv-v1], threshold: 1.0}
+  - {name: cost, graders: [cost], datasets: [], threshold: 0.50}   # runtime deps + bundle size
+  - name: cross-boundary
+    graders: [cross-boundary]
+    datasets: [cross-boundary-real-v1]
+    threshold: 1.0
+    consumers:
+      - id: external-evaluator-launch       # README + Appendix A verbatim from a clean clone (NFR-04, SR-111/112)
+        probes: [XB-01, XB-02]
+      - id: browser-profile-document        # persisted doc across reload/restart, schema lending-tracker:v1 (SR-029..SR-035)
+        probes: [XB-03, XB-04]
+      - id: evaluation-worksheet-ac-ids     # exactly one e2e test per AC id, title prefixed by the id
+        probes: [XB-05]
+invariants:
+  - {id: INV-1, grader: invariants, threshold: 1.0, check: "No success confirmation unless setItem + identical read-back succeeded in that attempt; displayed loans equal last verified doc"}
+  - {id: INV-2, grader: invariants, threshold: 1.0, check: "Unreadable stored data never shown as empty/success and never written, removed or cleared in that session"}
+  - {id: INV-3, grader: invariants, threshold: 1.0, check: "Every runtime request is same-origin http://localhost:4173; no network APIs or external URLs in src/"}
+  - {id: INV-4, grader: invariants, threshold: 1.0, check: "Item/borrower/notes render only as literal text; no markup parsed, executed or used as URL"}
+  - {id: INV-5, grader: invariants, threshold: 1.0, check: "Core tasks keyboard-completable with visible focus; labels, field-linked text errors, text status/selection"}
+weights:
+  correctness: 0.35
+  performance: 0.15
+  maintainability: 0.15
+  accessibility: 0.10
+  security: 0.15
+  cost: 0.05
+  cross-boundary: 0.05
+mappings:
+  - scenario: SCN-001
+    tasks: [SCN-001/AC-01, SCN-001/AC-02, SCN-001/AC-03, SCN-001/AC-04, SCN-001/AC-05, SCN-001/AC-06, SCN-001/AC-07]
+    derived-requirements: [SR-001, SR-002, SR-003, SR-004, SR-005, SR-006, SR-007, SR-008, SR-009, SR-010, SR-017, SR-019]
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - scenario: SCN-002
+    tasks: [SCN-002/AC-01, SCN-002/AC-02, SCN-002/AC-03, SCN-002/AC-04, SCN-002/AC-05, SCN-002/AC-06]
+    derived-requirements: [SR-011, SR-012, SR-013, SR-014, SR-015, SR-016, SR-018, SR-019, SR-020, SR-021, SR-038]
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - scenario: SCN-003
+    tasks: [SCN-003/AC-01, SCN-003/AC-02, SCN-003/AC-03, SCN-003/AC-04, SCN-003/AC-05]
+    derived-requirements: [SR-005, SR-006, SR-007, SR-008, SR-010, SR-013, SR-022, SR-023, SR-024, SR-025, SR-026, SR-027, SR-028]
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - scenario: SCN-004
+    tasks: [SCN-004/AC-01, SCN-004/AC-02, SCN-004/AC-03, SCN-004/AC-04, SCN-004/AC-05, SCN-004/AC-06]
+    derived-requirements: [SR-017, SR-029, SR-030, SR-031, SR-032, SR-033, SR-034, SR-035, SR-036, SR-037, SR-038]
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-001
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-002
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-003
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-004
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-005
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-006
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-007
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-008
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-009
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-010
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-011
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-012
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-013
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-014
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-015
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-016
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-017
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-018
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-019
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-020
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-021
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-022
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-023
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-024
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-025
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-026
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-027
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-028
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-029
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-030
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-031
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-032
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-033
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-034
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-035
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-036
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-037
+    grader: correctness
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 0.95
+  - requirement: SR-038
+    grader: correctness
+    datasets: [correctness-real-v1]
+    threshold: 0.95
+  - requirement: SR-100
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-101
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-102
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-103
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-104
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-105
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-106
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-107
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-108
+    grader: accessibility
+    datasets: [accessibility-real-v1]
+    threshold: 0.95
+  - requirement: SR-109
+    grader: performance
+    datasets: [performance-real-v1]
+    threshold: 0.95
+  - requirement: SR-110
+    grader: performance
+    datasets: [performance-real-v1]
+    threshold: 0.95
+  - requirement: SR-111
+    grader: cross-boundary
+    datasets: [cross-boundary-real-v1]
+    threshold: 1.0
+  - requirement: SR-112
+    grader: cross-boundary
+    datasets: [cross-boundary-real-v1]
+    threshold: 1.0
+  - requirement: SR-113
+    grader: security
+    datasets: [security-real-v1, security-adv-v1]
+    threshold: 1.0
+  - requirement: SR-114
+    grader: security
+    datasets: [security-real-v1, security-adv-v1]
+    threshold: 1.0
+  - requirement: SR-115
+    grader: cost
+    datasets: []
+    threshold: 1.0
+  - requirement: SR-116
+    grader: security
+    datasets: [security-real-v1, security-adv-v1]
+    threshold: 1.0
+  - requirement: SR-117
+    grader: invariants
+    datasets: [correctness-real-v1, correctness-adv-v1]
+    threshold: 1.0
+  - requirement: SR-118
+    grader: security
+    datasets: [security-real-v1, security-adv-v1]
+    threshold: 1.0
+goodhart-mitigation:
+  adversarial-required-for: [correctness, security]
+  rotation-period-days: 90
+  score-climb-flag-threshold: 0.30
+metastable:
+  stability-threshold: 0.85
+  spec-proximity-threshold: 0.60
+  pareto-dimension-minimum: 2
